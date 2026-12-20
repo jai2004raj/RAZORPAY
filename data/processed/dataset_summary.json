@@ -1,0 +1,22 @@
+{
+  "dataset_type": "synthetic_simulation",
+  "seed": 42,
+  "row_count": 2400,
+  "positive_recovery_rate": 0.4933,
+  "failure_category_counts": {
+    "network_timeout": 551,
+    "temporary_gateway_failure": 417,
+    "bank_server_unavailable": 358,
+    "insufficient_funds": 316,
+    "expired_payment_session": 309,
+    "authentication_failure": 243,
+    "card_decline": 206
+  },
+  "payment_method_counts": {
+    "upi": 1060,
+    "card": 734,
+    "netbanking": 357,
+    "wallet": 249
+  },
+  "note": "Reproducible synthetic training dataset for RecoverAI MVP. Does not represent real merchant transaction distributions."
+}
