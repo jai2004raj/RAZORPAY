@@ -146,7 +146,23 @@ recoverai/backend/.venv/Scripts/python.exe -m pytest recoverai/backend/tests/tes
 
 ---
 
-## 9. Limitations & Future Enhancements
+## 9. Cloud Deployment (Render Backend + Vercel Frontend)
+
+1. **Deploy Backend on Render** (using `render.yaml` or a new Web Service):
+   - **Root Directory**: `backend`
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - **Health Check Path**: `/api/v1/health`
+   - **Environment Variables**: `PYTHON_VERSION=3.13.1`, `SECRET_KEY` (generated), `SIMULATED_PAYMENT_MODE=true`, and `CORS_ORIGINS=https://<your-vercel-domain>.vercel.app`
+2. **Deploy Frontend on Vercel**:
+   - **Root Directory**: `frontend`
+   - **Framework Preset**: `Vite`
+   - **Environment Variable**: `VITE_API_BASE_URL=https://<your-render-service>.onrender.com` (no trailing slash)
+3. Update `CORS_ORIGINS` on Render with your live Vercel URL and redeploy the backend if needed.
+
+---
+
+## 10. Limitations & Future Enhancements
 
 - **Limitations**: Uses synthetic ML training data and a simulated gateway/notification adapter; metrics demonstrate pipeline behavior rather than production issuer authorization rates.
 - **Future Enhancements**: Verified Razorpay Test Mode webhook integration, PostgreSQL migration scripts, Redis-backed distributed rate limiting, and scheduled background retry workers.
