@@ -1,0 +1,9 @@
+# Lightweight runtime dependencies for Vercel Serverless (< 250 MB unzipped limit).
+# Local development and Render can install backend/requirements.txt (includes scikit-learn, pandas, pytest).
+fastapi>=0.115.0,<1.0.0
+sqlalchemy>=2.0.36,<3.0.0
+pydantic>=2.10.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+numpy>=2.1.0,<3.0.0
+httpx>=0.27.2,<1.0.0
+python-multipart>=0.0.17,<1.0.0

@@ -146,19 +146,19 @@ recoverai/backend/.venv/Scripts/python.exe -m pytest recoverai/backend/tests/tes
 
 ---
 
-## 9. Cloud Deployment (Render Backend + Vercel Frontend)
+## 9. Cloud Deployment
 
-1. **Deploy Backend on Render** (using `render.yaml` or a new Web Service):
-   - **Root Directory**: `backend`
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - **Health Check Path**: `/api/v1/health`
-   - **Environment Variables**: `PYTHON_VERSION=3.13.1`, `SECRET_KEY` (generated), `SIMULATED_PAYMENT_MODE=true`, and `CORS_ORIGINS=https://<your-vercel-domain>.vercel.app`
-2. **Deploy Frontend on Vercel**:
-   - **Root Directory**: `frontend`
-   - **Framework Preset**: `Vite`
-   - **Environment Variable**: `VITE_API_BASE_URL=https://<your-render-service>.onrender.com` (no trailing slash)
-3. Update `CORS_ORIGINS` on Render with your live Vercel URL and redeploy the backend if needed.
+### Option A: Unified Vercel Deployment (Frontend + Python Serverless Backend)
+1. Import **`jai2004raj/RAZORPAY`** in [Vercel](https://vercel.com/new) with **Root Directory** left blank (`.`):
+   - Root `vercel.json` builds `frontend/` into `frontend/dist` and routes `/api/*` and `/docs` to `api/index.py`.
+   - Root `requirements.txt` installs lightweight runtime dependencies (`fastapi`, `sqlalchemy`, `pydantic`, `numpy`, `httpx`) to stay within Vercel's 250 MB serverless bundle limit, automatically activating the pure-NumPy Logistic Regression & Random Forest fallback and `/tmp/recoverai.db`.
+2. Add environment variables if needed (defaults work out of the box): `SECRET_KEY`, `SIMULATED_PAYMENT_MODE=true`. *(Leave `VITE_API_BASE_URL` unset since frontend and API share one Vercel domain.)*
+
+### Option B: Render Backend + Vercel Frontend
+1. **Deploy Backend on Render** (using `render.yaml`, `rootDir: backend`, full Scikit-learn + Pandas):
+   - `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, Health Check `/api/v1/health`.
+2. **Deploy Frontend on Vercel** (`Root Directory: frontend`, `VITE_API_BASE_URL=https://<your-render-service>.onrender.com`).
+3. Update `CORS_ORIGINS` on Render with your live Vercel URL.
 
 ---
 

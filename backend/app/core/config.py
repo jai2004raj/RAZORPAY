@@ -1,6 +1,7 @@
 """Application configuration loaded from environment variables."""
 
 from functools import lru_cache
+import os
 from pathlib import Path
 from typing import List
 
@@ -8,7 +9,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = BACKEND_DIR.parent
-DEFAULT_SQLITE_PATH = (BACKEND_DIR / "recoverai.db").as_posix()
+IS_SERVERLESS = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+DEFAULT_SQLITE_PATH = (
+    "/tmp/recoverai.db"
+    if IS_SERVERLESS
+    else (BACKEND_DIR / "recoverai.db").as_posix()
+)
 
 
 class Settings(BaseSettings):

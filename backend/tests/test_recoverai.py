@@ -499,3 +499,37 @@ def test_scheduled_retry_and_analytics_consistency(test_client):
     assert analyze.json()["status"] == "retry_scheduled"
     case_detail = client.get(f"/api/v1/recovery/cases/{case_id}").json()
     assert case_detail["next_retry_at"] is not None
+
+
+def test_numpy_serverless_ml_fallback_and_vercel_entrypoint():
+    from app.ml.engine import predict_recovery as ml_predict, train_and_evaluate_models
+
+    report = train_and_evaluate_models(force_numpy=True)
+    assert report["dataset"]["is_synthetic"] is True
+    for model_key in ("logistic_regression", "random_forest"):
+        m = report["models"][model_key]
+        assert 0.65 <= m["roc_auc"] <= 1.0
+        assert len(m["confusion_matrix"]) == 2
+        assert len(m["top_features"]) > 0
+
+    pred = ml_predict(
+        transaction_amount=999.0,
+        payment_method="upi",
+        failure_category="network_timeout",
+        previous_attempts=1,
+        hours_since_last_attempt=0.5,
+        transaction_hour=14,
+        customer_success_rate=0.88,
+        past_recoveries=2,
+        model_name="random_forest",
+        force_numpy=True,
+    )
+    assert 0.0 < pred["predicted_probability"] < 1.0
+    assert pred["model_version"].endswith("-numpy")
+
+    project_root = BACKEND_ROOT.parent
+    if str(project_root) not in sys.path:
+        sys.path.insert(0, str(project_root))
+    from api.index import app as vercel_app
+
+    assert vercel_app is not None
