@@ -271,7 +271,7 @@ export const DashboardLayout: React.FC<Props> = ({
       {/* Main Content */}
       <div className="relative flex flex-1 flex-col min-w-0">
         <BrandWatermark activePage={activePage} variant="dashboard" />
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur px-4 sm:px-6 h-14">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur px-4 sm:px-6 min-h-[4rem] py-2.5">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -281,10 +281,10 @@ export const DashboardLayout: React.FC<Props> = ({
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
             <div className="min-w-0">
-              <h1 className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+              <h1 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white truncate">
                 {meta.title}
               </h1>
-              <p className="hidden sm:block text-xs text-slate-500 dark:text-slate-400 truncate">
+              <p className="hidden sm:block text-sm text-slate-500 dark:text-slate-400 truncate">
                 {meta.subtitle}
               </p>
             </div>
