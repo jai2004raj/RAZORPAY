@@ -144,15 +144,15 @@ export const DashboardLayout: React.FC<Props> = ({
     <div className="flex h-full flex-col justify-between bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800">
       <div>
         {/* Workspace Brand */}
-        <div className="flex items-center gap-2.5 px-4 h-14 border-b border-slate-200 dark:border-slate-800">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-slate-900 dark:bg-blue-600 text-white">
-            <BrandMark className="h-4 w-4" strokeWidth={5} />
+        <div className="flex items-center gap-3 px-4 min-h-[4rem] py-2.5 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-slate-900 dark:bg-blue-600 text-white shrink-0">
+            <BrandMark className="h-5 w-5" strokeWidth={4.8} />
           </div>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
+            <span className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
               RevivePay
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
               Sandbox
             </span>
           </div>
